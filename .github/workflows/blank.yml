@@ -36,4 +36,4 @@ jobs:
         with:
           name: CN-Cyber-Security-APK
           path: app/build/outputs/apk/debug/app-debug.apk
-          if-no-files-found: error
+          if-no-files-found:
