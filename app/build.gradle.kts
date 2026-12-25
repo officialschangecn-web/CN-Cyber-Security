@@ -1,10 +1,24 @@
 plugins {
-    // আপনার বিদ্যমান plugins অপরিবর্তিত রাখুন
+    id("com.android.application")
+    id("org.jetbrains.kotlin.android")
+    id("org.jetbrains.kotlin.plugin.compose")
 }
 
 android {
-    // আপনার বিদ্যমান namespace,
-    // compileSdk এবং defaultConfig অপরিবর্তিত রাখুন
+    namespace = "com.cn.cybersecurity"
+    compileSdk = 35
+
+    defaultConfig {
+        applicationId = "com.cn.cybersecurity"
+        minSdk = 24
+        targetSdk = 35
+        versionCode = 1
+        versionName = "1.0"
+    }
+
+    buildFeatures {
+        compose = true
+    }
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
@@ -14,4 +28,13 @@ android {
     kotlinOptions {
         jvmTarget = "17"
     }
+}
+
+dependencies {
+    implementation("androidx.core:core-ktx:1.15.0")
+    implementation("androidx.activity:activity-compose:1.10.0")
+    implementation(platform("androidx.compose:compose-bom:2024.12.01"))
+    implementation("androidx.compose.ui:ui")
+    implementation("androidx.compose.material3:material3")
+    implementation("androidx.compose.ui:ui-tooling-preview")
 }
